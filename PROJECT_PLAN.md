@@ -2,7 +2,7 @@
 
 ## Current status
 
-- Current development phase: Phases 2-5 implemented at demo level; Supabase activation is deferred
+- Current development phase: Live Supabase testing configured; final demo authentication testing remains
 - Existing prototype preserved as a mobile-first localStorage fallback
 - Core implementation uses vanilla HTML, CSS, JavaScript modules, Supabase, and Netlify
 
@@ -20,6 +20,17 @@
 - One-time localStorage migration
 - Cloud inventory and shopping-list synchronization
 - Offline fallback and authentication error messages
+
+### Live Supabase setup
+
+- Supabase CLI installed locally
+- Repository linked to project `tootticker`
+- Project ref: `cucjojpscvmyxiwichnb`
+- Applied migration `20261226000000_phase1.sql`
+- Applied role grant migration `20261226000001_phase1_grants.sql`
+- Email/password authentication enabled
+- Local-only browser configuration added under ignored `js/local-config.js`
+- Remote migration state verified
 
 ## Database migrations
 

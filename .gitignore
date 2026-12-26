@@ -1,0 +1,4 @@
+js/local-config.js
+.env
+.env.local
+.netlify/
