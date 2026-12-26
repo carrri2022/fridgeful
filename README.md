@@ -40,3 +40,16 @@ Do not commit real credentials.
 The existing prototype remains usable without Supabase credentials. AI camera, barcode, external recipe APIs, and native iOS features remain planned for later phases.
 
 See [PROJECT_PLAN.md](PROJECT_PLAN.md) for completed work, remaining phases, environment variables, and testing status.
+
+## Demo functionality
+
+- Camera/photo ingredient review uses `/.netlify/functions/recognize-ingredients`
+- Barcode scanning uses html5-qrcode and Open Food Facts
+- The recipe engine uses normalized names and compatible quantity units
+- The kitchen assistant uses `/.netlify/functions/kitchen-assistant`
+- AI features return a fallback inventory-based starter suggestion when `OPENAI_API_KEY` is absent
+- Supabase remains optional until live demo launch
+
+## iOS
+
+Capacitor configuration is in `capacitor.config.json`. Follow [IOS_SETUP.md](IOS_SETUP.md) to add and open the iOS project on macOS.

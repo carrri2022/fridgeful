@@ -2,7 +2,7 @@
 
 ## Current status
 
-- Current development phase: Phase 1 complete; beginning Phase 2
+- Current development phase: Phases 2-5 implemented at demo level; Supabase activation is deferred
 - Existing prototype preserved as a mobile-first localStorage fallback
 - Core implementation uses vanilla HTML, CSS, JavaScript modules, Supabase, and Netlify
 
@@ -37,13 +37,48 @@
 
 Never expose service-role or AI secret keys in browser code.
 
-## Remaining phases
+## Phase implementation
 
-- Phase 2: secure camera upload, image compression, AI review screen
-- Phase 3: barcode camera scanning and Open Food Facts lookup
-- Phase 4: quantity-aware recipe matching, external recipes, AI assistant
-- Phase 5: Capacitor, iOS project, native permissions, notifications
-- Testing: automated auth, database, normalization, matching, API validation, mobile layout
+### Phase 2: AI camera
+
+- Browser camera and photo-library workflows
+- Client image size and format validation
+- Image compression before upload
+- Secure Netlify AI vision endpoint
+- Editable reviewed ingredient results
+- No automatic inventory changes
+
+### Phase 3: Barcode
+
+- Browser camera barcode scanner with html5-qrcode
+- Manual barcode fallback
+- Open Food Facts public product lookup
+- Editable product confirmation
+
+### Phase 4: Recipe intelligence
+
+- Ingredient normalization and aliases
+- Compatible unit conversion
+- Quantity-aware recipe matching
+- Ready, Almost There, and Use Soon categories
+- AI kitchen assistant with server-side credentials
+- Structured AI recipe validation
+- Missing-ingredient shopping integration
+
+### Phase 5: iOS
+
+- Capacitor package and configuration
+- iOS setup and release instructions
+- Camera, photo, notification dependencies
+- Safe-area-compatible layout
+
+## Remaining work before live launch
+
+- Live Supabase project configuration and migration execution
+- Server-side Supabase auth verification for protected APIs
+- Native Xcode permissions and release signing
+- External AI and recipe API credentials
+- Expanded browser and device testing
 
 ## Known limitations
 

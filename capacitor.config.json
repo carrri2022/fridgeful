@@ -1,0 +1,10 @@
+{
+  "appId": "com.fridgeful.app",
+  "appName": "Fridgeful",
+  "webDir": ".",
+  "bundledWebRuntime": false,
+  "ios": {
+    "contentInset": "always",
+    "backgroundColor": "#FAF8F2"
+  }
+}
