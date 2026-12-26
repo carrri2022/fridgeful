@@ -1,0 +1,71 @@
+# Fridgeful Project Plan
+
+## Current status
+
+- Current development phase: Phase 1 complete; beginning Phase 2
+- Existing prototype preserved as a mobile-first localStorage fallback
+- Core implementation uses vanilla HTML, CSS, JavaScript modules, Supabase, and Netlify
+
+## Completed
+
+### Phase 1: Supabase and cloud inventory
+
+- Supabase email/password sign-up, sign-in, sign-out, password reset
+- Persistent browser authentication sessions
+- Profile update and account deletion
+- Public Supabase configuration Netlify function
+- PostgreSQL tables for profiles, ingredients, saved recipes, shopping lists, preferences, and scan history
+- Row Level Security policies for private user data
+- Database indexes
+- One-time localStorage migration
+- Cloud inventory and shopping-list synchronization
+- Offline fallback and authentication error messages
+
+## Database migrations
+
+| Migration | Status |
+| --- | --- |
+| `20261226000000_phase1.sql` | Implemented; must be applied to the Supabase project |
+
+## Required environment variables
+
+| Variable | Purpose | Location |
+| --- | --- | --- |
+| `SUPABASE_URL` | Supabase project URL | Netlify environment |
+| `SUPABASE_ANON_KEY` | Public browser-safe anon key | Netlify environment |
+| `OPENAI_API_KEY` | Secure AI provider access | Later server-side integration |
+
+Never expose service-role or AI secret keys in browser code.
+
+## Remaining phases
+
+- Phase 2: secure camera upload, image compression, AI review screen
+- Phase 3: barcode camera scanning and Open Food Facts lookup
+- Phase 4: quantity-aware recipe matching, external recipes, AI assistant
+- Phase 5: Capacitor, iOS project, native permissions, notifications
+- Testing: automated auth, database, normalization, matching, API validation, mobile layout
+
+## Known limitations
+
+- Supabase credentials are not configured in this repository
+- The SQL migration must be applied manually to Supabase
+- Camera and barcode controls are informational placeholders until their server integrations are built
+- Starter recipe matching still uses name-only matching and does not verify quantities
+- Supabase and Netlify CLI tools are not installed in the current environment
+- Node.js is not installed in the current environment, so JavaScript syntax validation is not available through Node
+
+## Testing results
+
+- Static page and asset serving verified with a local HTTP server
+- Git whitespace validation passed
+- Secret-key scan found no service-role or AI secret key
+- Live Supabase authentication and SQL migration require project credentials
+
+## Deployment requirements
+
+1. Create/configure Supabase project
+2. Apply the Phase 1 migration
+3. Enable email/password authentication
+4. Configure Netlify environment variables
+5. Deploy the static application and functions
+6. Configure protected redirect settings and confirm email templates
