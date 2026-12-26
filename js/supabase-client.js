@@ -6,7 +6,7 @@ export async function initSupabase() {
   let config = window.FridgefulConfig || {};
   if (!config.url || !config.anonKey) {
     try {
-      const response = await fetch('/.netlify/functions/supabase-config', { cache: 'no-store' });
+      const response = await fetch('/api/supabase-config', { cache: 'no-store' });
       if (response.ok) config = await response.json();
     } catch (_) {}
   }

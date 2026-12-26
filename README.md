@@ -6,26 +6,28 @@ Fridgeful is a mobile-first kitchen inventory and recipe discovery prototype.
 
 ## Free hosted demo
 
-The project is configured for Netlify static hosting and serverless functions.
+The target host is Cloudflare Pages with Pages Functions. Cloudflare setup and cutover are not complete yet; the existing Netlify deployment remains the fallback until the Pages deployment is tested.
 
-1. Sign in at [Netlify](https://app.netlify.com/) with GitHub.
-2. Choose **Add new project → Import an existing project** and select `carrri2022/fridgeful`.
-3. Deploy the `main` branch. Build settings are in `netlify.toml` (`publish = "."`; no build command is needed).
-4. In Netlify project environment variables, add:
+1. In the Cloudflare dashboard, choose **Workers & Pages → Create → Pages → Connect to Git** and import `carrri2022/fridgeful`.
+2. Use project name `fridgeful`, the `main` production branch, no build command, and `.` as the build output directory. These settings are also recorded in `wrangler.toml`.
+3. In the Pages project’s production variables and secrets, add:
    - `SUPABASE_URL`: your Supabase project URL
    - `SUPABASE_ANON_KEY`: the public/publishable Supabase API key
-5. Redeploy after adding variables.
-6. In Supabase **Authentication → URL Configuration**, set the Site URL to the Netlify URL, and add that URL to allowed redirect URLs. Keep `http://localhost:4173/**` there for local tests.
+   - `GEMINI_API_KEY`: the server-only Gemini secret
+   - `GEMINI_MODEL`: optional; defaults to `gemini-3.5-flash-lite`
+   - `OPENAI_API_KEY`, `OPENAI_MODEL`, and `OPENAI_VISION_MODEL`: optional OpenAI alternatives
+4. Redeploy after adding variables or secrets. Preview values are optional and can be set separately.
+5. After Cloudflare assigns the `*.pages.dev` hostname, set it as the Site URL in Supabase **Authentication → URL Configuration** and add `https://<project>.pages.dev/**` to allowed redirects. Keep the Netlify URL allowed during cutover and retain `http://localhost:4173/**` and `http://127.0.0.1:4173/**` for local tests.
 
-The Phase 1 migrations are already applied to the selected Supabase project (`tootticker`). The local browser config is ignored by Git; production gets its public Supabase config from the Netlify function.
+The Phase 1 migrations are already applied to the selected Supabase project (`tootticker`). The local browser config is ignored by Git; hosted versions get public Supabase config from the `/api/supabase-config` function.
 
-Use only the public/publishable key. Never add the Supabase service-role/secret key to Netlify browser-facing variables or source code.
+Use only the public/publishable Supabase key. Never add the Supabase service-role/secret key to browser-facing variables or source code. Keep AI provider keys in Cloudflare secrets (or Netlify secrets for the fallback).
 
 ### AI and cost limits
 
-- Netlify and Supabase currently offer free plans with usage limits; review their live pricing pages and keep automatic paid usage disabled.
+- Cloudflare Pages and Supabase have free-plan limits; review their live pricing pages. Gemini API usage has separate provider quotas and terms.
 - Without an AI key, the kitchen assistant returns a non-AI inventory-based suggestion. Camera recognition requires `GEMINI_API_KEY` or the optional `OPENAI_API_KEY`.
-- Gemini's free tier may work for personal testing, subject to quota, eligibility, and terms. Set `GEMINI_API_KEY` in Netlify to enable it; OpenAI API usage may cost money.
+- Gemini's free tier may work for personal testing, subject to quota, eligibility, and terms. Set `GEMINI_API_KEY` as a server-side secret to enable it; OpenAI API usage may cost money.
 - Barcode scanning and Open Food Facts lookup do not require an API key.
 
 For local static preview, create `window.FridgefulConfig` in the browser before `js/app.js` runs, or use:
@@ -57,13 +59,13 @@ See [PROJECT_PLAN.md](PROJECT_PLAN.md) for completed work, remaining phases, env
 
 ## Demo functionality
 
-- Camera/photo ingredient review uses `/.netlify/functions/recognize-ingredients`
-- Gemini is the preferred AI provider when `GEMINI_API_KEY` is set; the key is read only by Netlify Functions
+- Camera/photo ingredient review uses `/api/recognize-ingredients`
+- Gemini is the preferred AI provider when `GEMINI_API_KEY` is set; the key is read only by server-side functions
 - Barcode scanning uses html5-qrcode and Open Food Facts
 - The recipe engine uses normalized names and compatible quantity units
-- The kitchen assistant uses `/.netlify/functions/kitchen-assistant`
+- The kitchen assistant uses `/api/kitchen-assistant`
 - The assistant returns an inventory-based starter suggestion when no AI key is set; camera recognition needs a Gemini or OpenAI key
-- Supabase credentials are configured through the Netlify function in the hosted demo
+- Supabase credentials are returned by the `/api/supabase-config` function
 
 Gemini's unpaid tier has model and rate limits, and Google may use unpaid-tier prompts and images to improve services. See the current [pricing](https://ai.google.dev/gemini-api/docs/pricing) and [terms](https://ai.google.dev/gemini-api/terms); do not upload private or sensitive photos.
 

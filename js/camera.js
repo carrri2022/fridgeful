@@ -24,7 +24,7 @@ export async function recognizeIngredients(imageBlob, hintLocation = 'Fridge') {
     reader.readAsDataURL(imageBlob);
   });
 
-  const response = await fetch('/.netlify/functions/recognize-ingredients', {
+  const response = await fetch('/api/recognize-ingredients', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ image: base64, storageLocation: hintLocation })

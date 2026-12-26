@@ -303,7 +303,7 @@ $('assistantForm').onsubmit=async e=>{
   const question=$('assistantInput').value.trim();if(!question)return;
   $('assistantStatus').textContent='Thinking…';$('assistantResults').replaceChildren();
   try{
-    const response=await fetch('/.netlify/functions/kitchen-assistant',{
+    const response=await fetch('/api/kitchen-assistant',{
       method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({question,inventory:state.items,preferences:state.preferences||{}})
     });

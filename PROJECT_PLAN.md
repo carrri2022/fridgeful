@@ -4,7 +4,8 @@
 
 - Current development phase: Live Supabase testing configured; final demo authentication testing remains
 - Existing prototype preserved as a mobile-first localStorage fallback
-- Core implementation uses vanilla HTML, CSS, JavaScript modules, Supabase, and Netlify
+- Core implementation uses vanilla HTML, CSS, JavaScript modules, Supabase, and Cloudflare Pages Functions
+- Netlify remains the published fallback until the Cloudflare deployment is verified
 
 ## Completed
 
@@ -13,7 +14,7 @@
 - Supabase email/password sign-up, sign-in, sign-out, password reset
 - Persistent browser authentication sessions
 - Profile update and account deletion
-- Public Supabase configuration Netlify function
+- Public Supabase configuration endpoint
 - PostgreSQL tables for profiles, ingredients, saved recipes, shopping lists, preferences, and scan history
 - Row Level Security policies for private user data
 - Database indexes
@@ -31,7 +32,9 @@
 - Email/password authentication enabled
 - Local-only browser configuration added under ignored `js/local-config.js`
 - Remote migration state verified
-- Netlify deploy configuration present; hosting account connection and environment variables remain user setup steps
+- Netlify site `fridgeful-wfzi` remains live; its free-plan production deploys are paused
+- Cloudflare Pages routes and configuration are implemented in the repository; Cloudflare account connection, secrets, and cutover remain
+- Supabase Site URL and Netlify/local redirect URLs are configured; add the Cloudflare URL after deployment
 
 ## Database migrations
 
@@ -43,11 +46,11 @@
 
 | Variable | Purpose | Location |
 | --- | --- | --- |
-| `SUPABASE_URL` | Supabase project URL | Netlify environment |
-| `SUPABASE_ANON_KEY` | Public browser-safe anon key | Netlify environment |
-| `GEMINI_API_KEY` | Preferred server-side AI vision and recipe generation | Netlify environment |
-| `GEMINI_MODEL` | Optional Gemini model override (default: `gemini-3.5-flash-lite`) | Netlify environment |
-| `OPENAI_API_KEY` | Optional alternative AI provider | Netlify environment |
+| `SUPABASE_URL` | Supabase project URL | Cloudflare Pages or Netlify environment |
+| `SUPABASE_ANON_KEY` | Public browser-safe anon key | Cloudflare Pages or Netlify environment |
+| `GEMINI_API_KEY` | Preferred server-side AI vision and recipe generation | Cloudflare Pages secret or Netlify environment |
+| `GEMINI_MODEL` | Optional Gemini model override (default: `gemini-3.5-flash-lite`) | Cloudflare Pages or Netlify environment |
+| `OPENAI_API_KEY` | Optional alternative AI provider | Cloudflare Pages secret or Netlify environment |
 
 Never expose service-role or AI secret keys in browser code.
 
@@ -58,7 +61,7 @@ Never expose service-role or AI secret keys in browser code.
 - Browser camera and photo-library workflows
 - Client image size and format validation
 - Image compression before upload
-- Secure Netlify AI vision endpoint
+- Secure server-side AI vision endpoint for Cloudflare Pages and Netlify
 - Editable reviewed ingredient results
 - No automatic inventory changes
 
@@ -100,7 +103,7 @@ Never expose service-role or AI secret keys in browser code.
 - The SQL migration must be applied manually to Supabase
 - Camera and barcode controls are informational placeholders until their server integrations are built
 - Starter recipe matching still uses name-only matching and does not verify quantities
-- Supabase and Netlify CLI tools are not installed in the current environment
+- Supabase and Cloudflare CLI tools are not installed in the current environment
 - Node.js is not installed in the current environment, so JavaScript syntax validation is not available through Node
 
 ## Testing results
@@ -115,6 +118,6 @@ Never expose service-role or AI secret keys in browser code.
 1. Create/configure Supabase project
 2. Apply the Phase 1 migration
 3. Enable email/password authentication
-4. Configure Netlify environment variables
-5. Deploy the static application and functions
-6. Configure protected redirect settings and confirm email templates
+4. Connect the repository to Cloudflare Pages and configure production variables/secrets
+5. Deploy and verify static assets, Supabase auth, and all three API functions
+6. Add the Cloudflare Pages hostname to Supabase auth redirects; keep Netlify as fallback until cutover is verified
