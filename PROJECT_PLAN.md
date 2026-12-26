@@ -31,6 +31,7 @@
 - Email/password authentication enabled
 - Local-only browser configuration added under ignored `js/local-config.js`
 - Remote migration state verified
+- Netlify deploy configuration present; hosting account connection and environment variables remain user setup steps
 
 ## Database migrations
 
@@ -44,7 +45,9 @@
 | --- | --- | --- |
 | `SUPABASE_URL` | Supabase project URL | Netlify environment |
 | `SUPABASE_ANON_KEY` | Public browser-safe anon key | Netlify environment |
-| `OPENAI_API_KEY` | Secure AI provider access | Later server-side integration |
+| `GEMINI_API_KEY` | Preferred server-side AI vision and recipe generation | Netlify environment |
+| `GEMINI_MODEL` | Optional Gemini model override (default: `gemini-3.5-flash-lite`) | Netlify environment |
+| `OPENAI_API_KEY` | Optional alternative AI provider | Netlify environment |
 
 Never expose service-role or AI secret keys in browser code.
 
