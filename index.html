@@ -1,70 +1,335 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Browser metadata and page title; edit the theme color to change the browser chrome color. -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#345c45">
   <title>Fridgeful | Less waste. More taste.</title>
+
+  <!-- Shared layout, colors, and component styles live in styles.css. -->
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<main class="shell">
-  <header class="brand">
-    <div><div class="logo">🥑 fridge<span>ful.</span></div><div class="tag">Less waste. More taste.</div></div>
-    <button class="avatar" id="avatarBtn" aria-label="Account">🌿</button>
-  </header>
+  <!-- Main app container and brand/account header. -->
+  <main class="shell">
+    <header class="brand">
+      <div>
+        <div class="logo">🥑 fridge<span>ful.</span></div>
+        <div class="tag">Less waste. More taste.</div>
+      </div>
+      <button class="avatar" id="avatarBtn" aria-label="Account">🌿</button>
+    </header>
 
-  <section id="home" class="page">
-    <h1>Welcome to your kitchen 🌱</h1><div class="muted">Good food starts with what you have.</div>
-    <div class="hero"><h2>What's cooking?</h2><p>Discover delicious ideas using ingredients already in your kitchen.</p><button class="btn" data-page="discover">Find recipes →</button></div>
-    <div class="stats"><div class="card"><div class="muted small">Ingredients</div><div class="statnum" id="ingredientCount">0</div><div class="small muted">in your kitchen</div></div><div class="card"><div class="muted small">Use soon</div><div class="statnum" id="expiringCount">0</div><div class="small muted">expiring in 3 days</div></div></div>
-    <h2>Quick add</h2><div class="actions"><button class="action" id="cameraBtn"><span class="emoji">📷</span>Scan fridge</button><button class="action" id="barcodeBtn"><span class="emoji">▥</span>Barcode</button><button class="action" id="addHome"><span class="emoji">➕</span>Add item</button></div>
-    <h2>Ready to cook</h2><div id="homeRecipes" class="list"></div>
-  </section>
+    <!-- Home dashboard: edit the welcome copy and quick-action labels here. -->
+    <section id="home" class="page">
+      <h1>Welcome to your kitchen 🌱</h1>
+      <div class="muted">Good food starts with what you have.</div>
+      <div class="hero">
+        <h2>What's cooking?</h2>
+        <p>Discover delicious ideas using ingredients already in your kitchen.</p>
+        <button class="btn" data-page="discover">Find recipes →</button>
+      </div>
 
-  <section id="kitchen" class="page hidden">
-    <h1>My Kitchen 🧊</h1><p class="muted">Everything fresh, all in one place.</p>
-    <div class="row"><button class="btn" id="addKitchen">+ Add ingredient</button><button class="btn secondary" id="cameraKitchen">📷 Camera</button><button class="btn secondary" id="barcodeKitchen">▥ Barcode</button></div>
-    <label class="field"><span>Search ingredients</span><input id="search" placeholder="Search your kitchen..."></label>
-    <label class="field"><span>Sort ingredients</span><select id="inventorySort"><option value="name">Name</option><option value="expiry">Expiration date</option><option value="added">Recently added</option></select></label>
-    <div class="row" id="filters"><button class="chip" data-filter="All">All</button><button class="chip" data-filter="Fridge">Fridge</button><button class="chip" data-filter="Freezer">Freezer</button><button class="chip" data-filter="Pantry">Pantry</button></div>
-    <div id="inventory" class="list" style="margin-top:15px"></div>
-  </section>
+      <!-- These counts are filled in by the app; their IDs are JavaScript hooks. -->
+      <div class="stats">
+        <div class="card">
+          <div class="muted small">Ingredients</div>
+          <div class="statnum" id="ingredientCount">0</div>
+          <div class="small muted">in your kitchen</div>
+        </div>
+        <div class="card">
+          <div class="muted small">Use soon</div>
+          <div class="statnum" id="expiringCount">0</div>
+          <div class="small muted">expiring in 3 days</div>
+        </div>
+      </div>
 
-  <section id="discover" class="page hidden"><h1>Discover 🍳</h1><p class="muted">Recipes matched to your kitchen.</p><div class="row" id="recipeFilters"><button class="chip active" data-recipe-filter="all">All</button><button class="chip" data-recipe-filter="ready">Ready</button><button class="chip" data-recipe-filter="almost">Almost there</button><button class="chip" data-recipe-filter="soon">Use soon</button></div><div class="notice">Recipe suggestions use a starter collection. Check quantities and recipe instructions before cooking.</div><div id="recipes" class="list"></div></section>
-  <section id="assistant" class="page hidden"><h1>Kitchen Assistant ✨</h1><p class="muted">Ask for a meal using what you have.</p><div class="card"><form id="assistantForm" class="row"><input id="assistantInput" aria-label="Ask the kitchen assistant" required placeholder="Dinner under 30 minutes…" style="flex:1;min-width:180px;padding:12px;border:1px solid #d6dfd2;border-radius:12px"><button class="btn">Ask</button></form><div id="assistantStatus" class="auth-message"></div><div id="assistantResults" class="list" style="margin-top:12px"></div></div></section>
-  <section id="saved" class="page hidden"><h1>Saved Recipes ❤️</h1><p class="muted">Your go-to meals.</p><div id="favorites" class="list"></div></section>
-  <section id="shopping" class="page hidden"><h1>Shopping List 🛒</h1><p class="muted">Everything you need, in one place.</p><form id="shopForm" class="row"><input aria-label="Shopping item" id="shopInput" required placeholder="Add a grocery item" style="flex:1;min-width:150px;padding:12px;border:1px solid #d6dfd2;border-radius:12px"><button class="btn">Add</button></form><div id="shopList" class="list" style="margin-top:16px"></div></section>
-</main>
+      <!-- Quick actions open the add, camera, and barcode workflows. -->
+      <h2>Quick add</h2>
+      <div class="actions">
+        <button class="action" id="cameraBtn"><span class="emoji">📷</span>Scan fridge</button>
+        <button class="action" id="barcodeBtn"><span class="emoji">▥</span>Barcode</button>
+        <button class="action" id="addHome"><span class="emoji">➕</span>Add item</button>
+      </div>
 
-<nav class="tabs" aria-label="Main navigation"><div class="tabs-inner"><button class="tab active" data-page="home"><span>⌂</span>Home</button><button class="tab" data-page="kitchen"><span>🧊</span>Kitchen</button><button class="tab" data-page="discover"><span>🍳</span>Discover</button><button class="tab" data-page="assistant"><span>✨</span>Ask</button><button class="tab" data-page="saved"><span>♡</span>Saved</button><button class="tab" data-page="shopping"><span>🛒</span>List</button></div></nav>
+      <!-- Recipe cards are rendered into this list by the app. -->
+      <h2>Ready to cook</h2>
+      <div id="homeRecipes" class="list"></div>
+    </section>
 
-<div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="dialog"><button class="close" id="closeModal" aria-label="Close">×</button><h2 id="modalTitle">Add ingredient</h2><form id="ingredientForm"><input type="hidden" id="editId"><label class="field">Ingredient name<input id="name" maxlength="80" required placeholder="e.g. Spinach"></label><div class="grid2"><label class="field">Quantity<input id="quantity" type="number" min="0.01" max="99999" step="any" value="1" required></label><label class="field">Unit<select id="unit"><option>pcs</option><option>g</option><option>kg</option><option>oz</option><option>lb</option><option>cups</option><option>ml</option><option>L</option><option>tbsp</option><option>tsp</option><option>pack</option></select></label></div><div class="grid2"><label class="field">Stored in<select id="location"><option>Fridge</option><option>Freezer</option><option>Pantry</option></select></label><label class="field">Expires on<input id="expiry" type="date"></label></div><button class="btn" style="width:100%;margin-top:10px">Save ingredient</button></form></div></div>
-<div id="recipeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="recipeTitle"><div class="dialog"><button class="close" id="closeRecipe" aria-label="Close">×</button><h2 id="recipeTitle"></h2><p id="recipeMeta" class="muted"></p><h3>Ingredients</h3><ul id="recipeIngredients"></ul><h3>Directions</h3><ol id="recipeSteps"></ol><button class="btn secondary" id="addMissing">Add missing to shopping list</button></div></div>
-<div id="scanModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="scanTitle"><div class="dialog"><button class="close" id="closeScan" aria-label="Close">×</button><h2 id="scanTitle">Scan ingredients</h2><div class="row"><button class="btn" id="openCamera">Open camera</button><label class="btn secondary" for="scanFile">Choose photo</label><input id="scanFile" type="file" accept="image/*" capture="environment" class="hidden"></div><video id="cameraPreview" class="hidden" autoplay playsinline></video><button class="btn secondary hidden" id="capturePhoto">Capture photo</button><canvas id="captureCanvas" class="hidden"></canvas><p id="scanStatus" class="auth-message"></p><div id="scanReview" class="list"></div><button class="btn hidden" id="confirmScan" style="width:100%;margin-top:12px">Add confirmed ingredients</button></div></div>
-<div id="barcodeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="barcodeTitle"><div class="dialog"><button class="close" id="closeBarcode" aria-label="Close">×</button><h2 id="barcodeTitle">Scan barcode</h2><button class="btn secondary" id="startBarcodeCamera" style="width:100%">Start camera scanner</button><div id="barcodeReader" class="hidden" style="width:100%;margin-top:12px"></div><label class="field">Barcode number<input id="barcodeInput" inputmode="numeric" placeholder="Enter 8–14 digit barcode"></label><button class="btn" id="lookupBarcode" style="width:100%">Look up product</button><p id="barcodeStatus" class="auth-message"></p><form id="barcodeReview" class="hidden"><div class="grid2"><label class="field">Product name<input id="barcodeName" required></label><label class="field">Brand<input id="barcodeBrand"></label></div><div class="grid2"><label class="field">Quantity<input id="barcodeQuantity" type="number" min="0.01" step="any" value="1" required></label><label class="field">Unit<select id="barcodeUnit"><option>pcs</option><option>g</option><option>kg</option><option>ml</option><option>L</option><option>pack</option></select></label></div><label class="field">Storage location<select id="barcodeLocation"><option>Pantry</option><option>Fridge</option><option>Freezer</option></select></label><button class="btn" style="width:100%">Add product</button></form></div></div>
+    <!-- Kitchen inventory page: controls filter and sort the list below. -->
+    <section id="kitchen" class="page hidden">
+      <h1>My Kitchen 🧊</h1>
+      <p class="muted">Everything fresh, all in one place.</p>
+      <div class="row">
+        <button class="btn" id="addKitchen">+ Add ingredient</button>
+        <button class="btn secondary" id="cameraKitchen">📷 Camera</button>
+        <button class="btn secondary" id="barcodeKitchen">▥ Barcode</button>
+      </div>
+      <label class="field">
+        <span>Search ingredients</span>
+        <input id="search" placeholder="Search your kitchen...">
+      </label>
+      <label class="field">
+        <span>Sort ingredients</span>
+        <select id="inventorySort">
+          <option value="name">Name</option>
+          <option value="expiry">Expiration date</option>
+          <option value="added">Recently added</option>
+        </select>
+      </label>
+      <div class="row" id="filters">
+        <button class="chip" data-filter="All">All</button>
+        <button class="chip" data-filter="Fridge">Fridge</button>
+        <button class="chip" data-filter="Freezer">Freezer</button>
+        <button class="chip" data-filter="Pantry">Pantry</button>
+      </div>
 
-<div id="accountModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><div class="dialog">
-  <button class="close" id="closeAccount" aria-label="Close">×</button><h2 id="accountTitle">Account</h2>
-  <div id="signedOutView" class="auth-mode">
-    <label class="field">Name<input id="authName" maxlength="80" autocomplete="name" placeholder="Your name"></label>
-    <label class="field">Email<input id="authEmail" type="email" autocomplete="email" required></label>
-    <label class="field">Password<input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></label>
-    <div class="auth-actions"><button class="btn" id="signInBtn">Sign in</button><button class="btn secondary" id="signUpBtn">Create account</button><button class="chip" id="resetBtn">Reset password</button></div>
+      <!-- Inventory items are generated here; keep this ID in sync with the app. -->
+      <div id="inventory" class="list" style="margin-top:15px"></div>
+    </section>
+
+    <!-- Discover page: edit the available recipe filters and notice text here. -->
+    <section id="discover" class="page hidden">
+      <h1>Discover 🍳</h1>
+      <p class="muted">Recipes matched to your kitchen.</p>
+      <div class="row" id="recipeFilters">
+        <button class="chip active" data-recipe-filter="all">All</button>
+        <button class="chip" data-recipe-filter="ready">Ready</button>
+        <button class="chip" data-recipe-filter="almost">Almost there</button>
+        <button class="chip" data-recipe-filter="soon">Use soon</button>
+      </div>
+      <div class="notice">Recipe suggestions use a starter collection. Check quantities and recipe instructions before cooking.</div>
+      <div id="recipes" class="list"></div>
+    </section>
+
+    <!-- Assistant prompt and output area; behavior is implemented in js/app.js. -->
+    <section id="assistant" class="page hidden">
+      <h1>Kitchen Assistant ✨</h1>
+      <p class="muted">Ask for a meal using what you have.</p>
+      <div class="card">
+        <form id="assistantForm" class="row">
+          <input id="assistantInput" aria-label="Ask the kitchen assistant" required placeholder="Dinner under 30 minutes…" style="flex:1;min-width:180px;padding:12px;border:1px solid #d6dfd2;border-radius:12px">
+          <button class="btn">Ask</button>
+        </form>
+        <div id="assistantStatus" class="auth-message"></div>
+        <div id="assistantResults" class="list" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <!-- Saved recipe cards are rendered into #favorites. -->
+    <section id="saved" class="page hidden">
+      <h1>Saved Recipes ❤️</h1>
+      <p class="muted">Your go-to meals.</p>
+      <div id="favorites" class="list"></div>
+    </section>
+
+    <!-- Shopping list form and generated list. -->
+    <section id="shopping" class="page hidden">
+      <h1>Shopping List 🛒</h1>
+      <p class="muted">Everything you need, in one place.</p>
+      <form id="shopForm" class="row">
+        <input aria-label="Shopping item" id="shopInput" required placeholder="Add a grocery item" style="flex:1;min-width:150px;padding:12px;border:1px solid #d6dfd2;border-radius:12px">
+        <button class="btn">Add</button>
+      </form>
+      <div id="shopList" class="list" style="margin-top:16px"></div>
+    </section>
+  </main>
+
+  <!-- Bottom navigation: each data-page value must match a section ID above. -->
+  <nav class="tabs" aria-label="Main navigation">
+    <div class="tabs-inner">
+      <button class="tab active" data-page="home"><span>⌂</span>Home</button>
+      <button class="tab" data-page="kitchen"><span>🧊</span>Kitchen</button>
+      <button class="tab" data-page="discover"><span>🍳</span>Discover</button>
+      <button class="tab" data-page="assistant"><span>✨</span>Ask</button>
+      <button class="tab" data-page="saved"><span>♡</span>Saved</button>
+      <button class="tab" data-page="shopping"><span>🛒</span>List</button>
+    </div>
+  </nav>
+
+  <!-- Add/edit ingredient dialog; form field IDs are used by the app. -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="dialog">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <h2 id="modalTitle">Add ingredient</h2>
+      <form id="ingredientForm">
+        <input type="hidden" id="editId">
+        <label class="field">
+          Ingredient name
+          <input id="name" maxlength="80" required placeholder="e.g. Spinach">
+        </label>
+        <div class="grid2">
+          <label class="field">
+            Quantity
+            <input id="quantity" type="number" min="0.01" max="99999" step="any" value="1" required>
+          </label>
+          <label class="field">
+            Unit
+            <select id="unit">
+              <option>pcs</option>
+              <option>g</option>
+              <option>kg</option>
+              <option>oz</option>
+              <option>lb</option>
+              <option>cups</option>
+              <option>ml</option>
+              <option>L</option>
+              <option>tbsp</option>
+              <option>tsp</option>
+              <option>pack</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid2">
+          <label class="field">
+            Stored in
+            <select id="location">
+              <option>Fridge</option>
+              <option>Freezer</option>
+              <option>Pantry</option>
+            </select>
+          </label>
+          <label class="field">
+            Expires on
+            <input id="expiry" type="date">
+          </label>
+        </div>
+        <button class="btn" style="width:100%;margin-top:10px">Save ingredient</button>
+      </form>
+    </div>
   </div>
-  <div id="signedInView" class="hidden auth-mode">
-    <p id="accountEmail" class="muted"></p>
-    <label class="field">Display name<input id="displayName" maxlength="80"></label>
-    <button class="btn" id="saveProfileBtn">Save profile</button>
-    <button class="btn secondary" id="signOutBtn">Sign out</button>
-    <button class="btn danger" id="deleteAccountBtn">Delete account</button>
-  </div>
-  <p id="authMessage" class="auth-message" role="status"></p>
-</div></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
-<script src="./js/local-config.js"></script>
-<script type="module" src="./js/app.js?v=20261226-3"></script>
+  <!-- Recipe details are populated dynamically; keep these IDs for app.js. -->
+  <div id="recipeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="recipeTitle">
+    <div class="dialog">
+      <button class="close" id="closeRecipe" aria-label="Close">×</button>
+      <h2 id="recipeTitle"></h2>
+      <p id="recipeMeta" class="muted"></p>
+      <h3>Ingredients</h3>
+      <ul id="recipeIngredients"></ul>
+      <h3>Directions</h3>
+      <ol id="recipeSteps"></ol>
+      <button class="btn secondary" id="addMissing">Add missing to shopping list</button>
+    </div>
+  </div>
+
+  <!-- Ingredient photo/camera workflow and review area. -->
+  <div id="scanModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="scanTitle">
+    <div class="dialog">
+      <button class="close" id="closeScan" aria-label="Close">×</button>
+      <h2 id="scanTitle">Scan ingredients</h2>
+      <div class="row">
+        <button class="btn" id="openCamera">Open camera</button>
+        <label class="btn secondary" for="scanFile">Choose photo</label>
+        <input id="scanFile" type="file" accept="image/*" capture="environment" class="hidden">
+      </div>
+      <video id="cameraPreview" class="hidden" autoplay playsinline></video>
+      <button class="btn secondary hidden" id="capturePhoto">Capture photo</button>
+      <canvas id="captureCanvas" class="hidden"></canvas>
+      <p id="scanStatus" class="auth-message"></p>
+      <div id="scanReview" class="list"></div>
+      <button class="btn hidden" id="confirmScan" style="width:100%;margin-top:12px">Add confirmed ingredients</button>
+    </div>
+  </div>
+
+  <!-- Barcode scanner and editable product review form. -->
+  <div id="barcodeModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="barcodeTitle">
+    <div class="dialog">
+      <button class="close" id="closeBarcode" aria-label="Close">×</button>
+      <h2 id="barcodeTitle">Scan barcode</h2>
+      <button class="btn secondary" id="startBarcodeCamera" style="width:100%">Start camera scanner</button>
+      <div id="barcodeReader" class="hidden" style="width:100%;margin-top:12px"></div>
+      <label class="field">
+        Barcode number
+        <input id="barcodeInput" inputmode="numeric" placeholder="Enter 8–14 digit barcode">
+      </label>
+      <button class="btn" id="lookupBarcode" style="width:100%">Look up product</button>
+      <p id="barcodeStatus" class="auth-message"></p>
+      <form id="barcodeReview" class="hidden">
+        <div class="grid2">
+          <label class="field">Product name<input id="barcodeName" required></label>
+          <label class="field">Brand<input id="barcodeBrand"></label>
+        </div>
+        <div class="grid2">
+          <label class="field">
+            Quantity
+            <input id="barcodeQuantity" type="number" min="0.01" step="any" value="1" required>
+          </label>
+          <label class="field">
+            Unit
+            <select id="barcodeUnit">
+              <option>pcs</option>
+              <option>g</option>
+              <option>kg</option>
+              <option>ml</option>
+              <option>L</option>
+              <option>pack</option>
+            </select>
+          </label>
+        </div>
+        <label class="field">
+          Storage location
+          <select id="barcodeLocation">
+            <option>Pantry</option>
+            <option>Fridge</option>
+            <option>Freezer</option>
+          </select>
+        </label>
+        <button class="btn" style="width:100%">Add product</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Account dialog: edit labels here; authentication and profile behavior is in js/. -->
+  <div id="accountModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="accountTitle">
+    <div class="dialog">
+      <button class="close" id="closeAccount" aria-label="Close">×</button>
+      <h2 id="accountTitle">Account</h2>
+
+      <!-- Shown when signed out: sign-in, registration, and password-reset fields. -->
+      <div id="signedOutView" class="auth-mode">
+        <label class="field">
+          Name
+          <input id="authName" maxlength="80" autocomplete="name" placeholder="Your name">
+        </label>
+        <label class="field">
+          Email
+          <input id="authEmail" type="email" autocomplete="email" required>
+        </label>
+        <label class="field">
+          Password
+          <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required>
+        </label>
+        <div class="auth-actions">
+          <button class="btn" id="signInBtn">Sign in</button>
+          <button class="btn secondary" id="signUpBtn">Create account</button>
+          <button class="chip" id="resetBtn">Reset password</button>
+        </div>
+      </div>
+
+      <!-- Shown when signed in: profile editing and account actions. -->
+      <div id="signedInView" class="hidden auth-mode">
+        <p id="accountEmail" class="muted"></p>
+        <label class="field">
+          Display name
+          <input id="displayName" maxlength="80">
+        </label>
+        <button class="btn" id="saveProfileBtn">Save profile</button>
+        <button class="btn secondary" id="signOutBtn">Sign out</button>
+        <button class="btn danger" id="deleteAccountBtn">Delete account</button>
+      </div>
+      <p id="authMessage" class="auth-message" role="status"></p>
+    </div>
+  </div>
+
+  <!-- Third-party browser libraries used for Supabase auth and barcode scanning. -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  <!-- Local-only public settings and the main client-side app logic. -->
+  <script src="./js/local-config.js"></script>
+  <script type="module" src="./js/app.js?v=20261226-3"></script>
 </body>
 </html>
