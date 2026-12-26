@@ -1,4 +1,4 @@
-import { findInventoryIngredient, normalizeIngredient, quantityIsSufficient } from './ingredients.js';
+import { findInventoryIngredient, normalizeIngredient, quantityIsSufficient } from './ingredients.js?v=20261226-3';
 
 export function analyzeRecipe(recipe, inventory) {
   const found = [];

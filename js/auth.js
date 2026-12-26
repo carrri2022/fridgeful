@@ -1,4 +1,4 @@
-import { initSupabase, supabase as initialSupabase } from './supabase-client.js';
+import { initSupabase } from './supabase-client.js?v=20261226-3';
 
 let client;
 export async function getAuthClient() {

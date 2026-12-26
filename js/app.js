@@ -1,10 +1,10 @@
-import { getAuthClient, getSession, signUp, signIn, resetPassword, signOut, updateProfile, deleteAccount, onAuthStateChange } from './auth.js';
-import { loadIngredients, upsertIngredient, deleteIngredient, getShoppingList, addShoppingItem, updateShoppingItem, deleteShoppingItem } from './database.js';
-import { migrateLocalStorageOnce } from './migration.js';
-import { analyzeRecipe, categorizeRecipes, validateAiRecipe } from './recipe-engine.js';
-import { normalizeIngredient } from './ingredients.js';
-import { compressImage, recognizeIngredients } from './camera.js';
-import { lookupProduct } from './barcode.js';
+import { getAuthClient, getSession, signUp, signIn, resetPassword, signOut, updateProfile, deleteAccount, onAuthStateChange } from './auth.js?v=20261226-3';
+import { loadIngredients, upsertIngredient, deleteIngredient, getShoppingList, addShoppingItem, updateShoppingItem, deleteShoppingItem } from './database.js?v=20261226-3';
+import { migrateLocalStorageOnce } from './migration.js?v=20261226-3';
+import { analyzeRecipe, categorizeRecipes, validateAiRecipe } from './recipe-engine.js?v=20261226-3';
+import { normalizeIngredient } from './ingredients.js?v=20261226-3';
+import { compressImage, recognizeIngredients } from './camera.js?v=20261226-3';
+import { lookupProduct } from './barcode.js?v=20261226-3';
 
 const $ = id => document.getElementById(id);
 const KEY = 'fridgeful-v01';
@@ -192,8 +192,15 @@ async function initAuth(){
 
 function updateAccountView(){
   $('signedOutView').classList.toggle('hidden',!!session);$('signedInView').classList.toggle('hidden',!session);
-  if(session){$('accountEmail').textContent=session.user.email||'';$('displayName').value=session.user.user_metadata?.display_name||'';$('avatarBtn').textContent='✓'}
-  else $('avatarBtn').textContent='🌿';
+  if(session){
+    $('accountEmail').textContent=session.user.email||'';
+    $('displayName').value=session.user.user_metadata?.display_name||'';
+    $('avatarBtn').textContent='✓ Signed in';
+    $('avatarBtn').setAttribute('aria-label',`Signed in as ${session.user.email||'your account'}`);
+  } else {
+    $('avatarBtn').textContent='Account';
+    $('avatarBtn').setAttribute('aria-label','Sign in or create account');
+  }
 }
 
 document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));

@@ -1,6 +1,7 @@
 export function normalizeIngredient(name) {
   return String(name || '')
-    .toLower.trim()
+    .toLowerCase()
+    .trim()
     .replace(/fresh|raw|ripe|cooked|diced|chopped|sliced/gi, '')
     .replace(/[^a-z0-9\s]/g, '')
     .replace(/\b(tomatoes)\b/g, 'tomato')
