@@ -2,3 +2,16 @@
 video#cameraPreview{width:100%;max-height:360px;border-radius:16px;background:#17251d;object-fit:cover;margin-top:12px}.scan-row{display:grid;grid-template-columns:1fr auto;gap:8px}.confidence{font-size:12px;color:#718173}.tabs-inner{overflow-x:auto}.tab{flex:1}
 @media(max-width:380px){.shell{padding:16px 12px 100px}.logo{font-size:24px}.action{font-size:12px}.tab{min-width:48px}}
 @media(prefers-color-scheme:dark){:root{color:#eaf0e7;background:#17251d}.card,.tabs,.dialog,.field input,.field select,.action{background:#223429;border-color:#3b5142}.field input,.field select,.muted,.item small,.recipe p{color:#cbd8cb}.dialog,.hero,.modal{color:#eaf0e7}.chip,.secondary{background:#35513f;color:#eff7ed}.tabs{border-top-color:#3b5142}}
+@media(max-width:480px){
+  .tabs{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}
+  .tabs-inner{overflow:visible}
+  .tab{min-width:0;padding:7px 2px;font-size:10px;white-space:nowrap}
+  .tab span{font-size:20px}
+  .grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .field input,.field select{min-width:0}
+  .item{min-width:0;flex-wrap:wrap}
+  .item-main{overflow-wrap:anywhere}
+  .item > .row{flex:1 0 100%;justify-content:flex-end}
+  .pill{overflow-wrap:anywhere}
+  .dialog{max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px)}
+}
